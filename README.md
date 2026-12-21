@@ -90,3 +90,12 @@ Run with your own archive RPC:
 echo 'MAINNET_RPC_URL=<your-archive-rpc>' > .env
 forge test --match-contract Lo0pForkGuardTest -vv
 ```
+
+## Packaging / Integration
+
+- `src/SpinGlassERC4626Vault.sol` — drop-in ERC-4626 vault adapter
+- `src/SpinGlassPresets.sol` — ready-to-use guard config presets
+- `src/SpinGlassPresetVault.sol` — concrete preset-initialized vault
+- `script/DeploySpinGlass.s.sol` — Foundry deployment script
+- `INTEGRATION.md` — integration and calibration guide
+- `LITEPAPER.md` — V1 technical litepaper
