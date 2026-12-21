@@ -76,3 +76,17 @@ THREAT_MODEL.md               — scope, assumptions, limitations
 ## License
 
 MIT
+
+## Mainnet Fork Benchmark (real exploit)
+
+`test/Lo0pForkGuard.t.sol` replays the **lo0p LendingHookV2** price-manipulation drain on a mainnet fork at block **26,637,448** against the real Uniswap v4 PoolManager and LOOP token.
+
+- **Without guard:** exact-output pump (672,000 LOOP) → borrow **62 ETH** from the pool (`test_01_NoGuard_BorrowDrains` PASS).
+- **With guard:** the same pump pushes coupled energy `H = 5e18` (above `H_CRIT = 2e18`), cooling factor drops to `0`, and the 60 ETH outflow reverts atomically (`test_02_GuardBlocksBorrow` PASS).
+
+Run with your own archive RPC:
+
+```bash
+echo 'MAINNET_RPC_URL=<your-archive-rpc>' > .env
+forge test --match-contract Lo0pForkGuardTest -vv
+```
