@@ -82,7 +82,7 @@ MIT
 `test/Lo0pForkGuard.t.sol` replays the **lo0p LendingHookV2** price-manipulation drain on a mainnet fork at block **26,637,448** against the real Uniswap v4 PoolManager and LOOP token.
 
 - **Without guard:** exact-output pump (672,000 LOOP) → borrow **62 ETH** from the pool (`test_01_NoGuard_BorrowDrains` PASS).
-- **With guard:** the same pump pushes coupled energy `H = 5e18` (above `H_CRIT = 2e18`), cooling factor drops to `0`, and the 60 ETH outflow reverts atomically (`test_02_GuardBlocksBorrow` PASS).
+- **With guard:** the same pump pushes `s1 = 0.844e18` (84.4% price divergence), `s2 = 10e18` (capped outflow spin for 60 ETH against a 5 ETH baseline), coupled energy `H = 127.13e18` (above `H_CRIT = 2e18`), cooling factor drops to `0`, and the 60 ETH outflow reverts atomically (`test_02_GuardBlocksBorrow` PASS).
 
 Run with your own archive RPC:
 

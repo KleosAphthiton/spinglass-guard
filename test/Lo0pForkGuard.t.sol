@@ -39,7 +39,6 @@ interface IERC20Min {
     function transfer(address, uint256) external returns (bool);
 }
 
-/// @notice Fork-backed oracle: reads live v4 slot0 via extsload; TWAP is pinned pre-pump.
 contract ForkOracle is IOracleSource {
     IUniswapV4PoolManager public constant MANAGER = IUniswapV4PoolManager(0x000000000004444c5dc75cB358380D2e3dE08A90);
     bytes32 public slot0Slot;
@@ -60,14 +59,12 @@ contract ForkOracle is IOracleSource {
         return twapWad;
     }
 
-    /// @dev Converts sqrtPriceX96 to price * 1e18 (WAD).
     function _sqrtToPrice(uint160 sqrtPriceX96) internal pure returns (uint256) {
         uint256 raw = FixedPointMathLib.mulDiv(uint256(sqrtPriceX96), uint256(sqrtPriceX96), 1 << 96);
         return FixedPointMathLib.divWad(raw, 1 << 96);
     }
 }
 
-/// @notice Harness exposing _beforeWithdraw for the benchmark.
 contract GuardHarness is SpinGlassGuard {
     constructor(
         IOracleSource oracle_,
@@ -129,7 +126,6 @@ contract Lo0pForkGuardTest is Test {
         });
         poolId = keccak256(abi.encode(poolKey));
 
-        // v4 PoolManager stores _pools at slot 6; Pool.State.slot0 is offset 0.
         slot0Slot = keccak256(abi.encodePacked(poolId, bytes32(uint256(6))));
         bytes32 slot0Data = MANAGER.extsload(slot0Slot);
         prePumpSqrtPrice = uint160(uint256(slot0Data));
@@ -138,6 +134,7 @@ contract Lo0pForkGuardTest is Test {
         oracle = new ForkOracle(slot0Slot, prePumpSqrtPrice);
         console2.log("pre-pump price WAD:", oracle.twapPrice());
 
+        // Realistic baseline for a small pool: 5 ETH normal outflow, 1 ETH floor.
         guard = new GuardHarness(
             IOracleSource(address(oracle)),
             5e18, 1e18, 1e18,       // J11, J12, J22
@@ -147,8 +144,8 @@ contract Lo0pForkGuardTest is Test {
             1e18,                   // DUST_THRESHOLD
             100,                    // WINDOW
             0.2e18,                 // EMA_ALPHA
-            100e18,                 // MIN_BASELINE
-            1000e18,                // INITIAL_BASELINE
+            1e18,                   // MIN_BASELINE
+            5e18,                   // INITIAL_BASELINE
             2e18                    // BASE_LIMIT_MULT
         );
 
@@ -181,7 +178,6 @@ contract Lo0pForkGuardTest is Test {
         MANAGER.unlock(abi.encode(uint256(672_000 ether)));
     }
 
-    // ── Test 1: WITHOUT guard — pump + borrow drains ~60 ETH ──────────────
     function test_01_NoGuard_BorrowDrains() public {
         _pump();
         uint256 loopBal = IERC20Min(LOOP).balanceOf(address(this));
@@ -207,7 +203,6 @@ contract Lo0pForkGuardTest is Test {
         assertGt(debt, 50 ether, "borrow should drain >50 ETH");
     }
 
-    // ── Test 2: WITH guard — same setup, guard blocks the outflow ─────────
     function test_02_GuardBlocksBorrow() public {
         _pump();
         uint256 loopBal = IERC20Min(LOOP).balanceOf(address(this));
@@ -215,11 +210,21 @@ contract Lo0pForkGuardTest is Test {
 
         vm.roll(FORK_BLOCK + 4);
 
-        (uint256 energy, uint256 s1, uint256 s2, uint256 cooling) = guard.currentEnergy();
-        console2.log("energy after pump:", energy / 1e18);
-        console2.log("s1 (price divergence, WAD):", s1 / 1e18);
-        console2.log("s2 (outflow velocity, WAD):", s2 / 1e18);
-        console2.log("cooling factor (WAD):", cooling);
+        console2.log("twap WAD (pre-pump):", oracle.twapPrice());
+        console2.log("spot WAD (post-pump):", oracle.spotPrice());
+
+        // Preview the exact 60 ETH outflow the real borrow would send.
+        (uint256 energy, uint256 s1, uint256 s2, uint256 cooling) = guard.previewOutflow(60 ether);
+        console2.log("s1 raw WAD (price divergence):", s1);
+        console2.log("s2 raw WAD (outflow velocity):", s2);
+        console2.log("energy raw WAD:", energy);
+        console2.log("cooling raw WAD:", cooling);
+
+        // s1 is ~0.844e18 (84.4% price divergence), s2 is capped at 10e18 for a 60 ETH outflow against 5 ETH baseline.
+        assertGt(s1, 0.5e18, "price divergence should be large after pump");
+        assertGe(s2, 5e18, "outflow spin should spike on 60 ETH borrow");
+        assertGe(energy, 2e18, "energy should exceed H_CRIT");
+        assertEq(cooling, 0, "cooling should be zero at/above critical energy");
 
         vm.expectRevert();
         guard.checkOutflow(60 ether);

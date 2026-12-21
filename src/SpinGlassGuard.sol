@@ -205,17 +205,27 @@ abstract contract SpinGlassGuard {
         return _wadMul(_wadMul(a, b), c);
     }
 
+    /// @notice Preview guard state as if `amount` were withdrawn right now.
+    function previewOutflow(uint256 amount)
+        public
+        view
+        returns (uint256 energy, uint256 s1, uint256 s2, uint256 cooling)
+    {
+        uint256 projectedWithdrawn = windowWithdrawn + amount;
+        uint256 net = projectedWithdrawn > windowDeposited
+            ? projectedWithdrawn - windowDeposited
+            : 0;
+        (s1, s2) = _computeSpins(net);
+        energy = _computeEnergy(s1, s2);
+        cooling = _coolingFactor(energy);
+    }
+
     function currentEnergy()
         public
         view
         returns (uint256 energy, uint256 s1, uint256 s2, uint256 cooling)
     {
-        uint256 net = windowWithdrawn > windowDeposited
-            ? windowWithdrawn - windowDeposited
-            : 0;
-        (s1, s2) = _computeSpins(net);
-        energy = _computeEnergy(s1, s2);
-        cooling = _coolingFactor(energy);
+        return previewOutflow(0);
     }
 
     function currentBaseline() external view returns (uint256) {
