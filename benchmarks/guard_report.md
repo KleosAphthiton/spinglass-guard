@@ -1,7 +1,7 @@
 # SpinGlassGuard v0.2 benchmark report
 
-- Generated (UTC): 2027-01-01T09:53:37Z
-- Git commit: 68e342e
+- Generated (UTC): 2027-01-01T10:06:20Z
+- Git commit: 3524ecf
 - Command: forge test -vv
 
 ## Key benchmark lines
@@ -10,11 +10,16 @@
 Ran 2 tests for test/SpinGlassERC4626Vault.t.sol:SpinGlassERC4626VaultTest
 [PASS] test_ERC4626_DepositWithdraw() (gas: 253157)
 [PASS] test_ERC4626_ShockBlocksWithdraw() (gas: 345469)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.99ms (720.79µs CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.16ms (692.78µs CPU time)
+Ran 3 tests for test/AdapterCallbackMocks.t.sol:AdapterCallbackMocksTest
+[PASS] test_EVKHookTargetCheck_NormalAndCritical() (gas: 136242)
+[PASS] test_V4HookCallback_CriticalRevertsNonDust() (gas: 86658)
+[PASS] test_V4HookCallback_NormalAndInflow() (gas: 103747)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 7.03ms (1.11ms CPU time)
 Ran 2 tests for test/ERC4626GuardFuzz.t.sol:ERC4626GuardFuzzTest
-[PASS] testFuzz_DepositWithdrawRoundTrip(uint256,uint256) (runs: 256, μ: 222294, ~: 228768)
+[PASS] testFuzz_DepositWithdrawRoundTrip(uint256,uint256) (runs: 256, μ: 222273, ~: 228756)
 [PASS] test_ShockBlocksWithdraw() (gas: 342539)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 39.58ms (38.87ms CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 34.54ms (33.54ms CPU time)
 Ran 5 tests for test/SpinGlassGuard.t.sol:SpinGlassGuardTest
 [PASS] test_01_NormalDepositWithdraw() (gas: 269593)
   gas used (normal withdraw, guard on): 89529
@@ -22,15 +27,15 @@ Ran 5 tests for test/SpinGlassGuard.t.sol:SpinGlassGuardTest
 [PASS] test_02b_ModerateShock_Throttles() (gas: 329076)
 [PASS] test_03_GriefingResistance() (gas: 6173193)
 [PASS] test_04_ThermalRelaxation() (gas: 427457)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 39.61ms (6.31ms CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 34.56ms (6.09ms CPU time)
 Ran 6 tests for test/SpinGlassInvariant.t.sol:SpinGlassInvariantTest
-[PASS] testFuzz_CoolingMonotoneWithDivergence(uint256) (runs: 256, μ: 182858, ~: 183032)
-[PASS] testFuzz_CriticalRevertsNonDust(uint256,uint256) (runs: 256, μ: 125366, ~: 125469)
-[PASS] testFuzz_DepositExemptUnderCritical(uint256) (runs: 256, μ: 106950, ~: 107014)
-[PASS] testFuzz_DustBypassNeverReverts(uint256,uint256) (runs: 256, μ: 83062, ~: 83390)
-[PASS] testFuzz_SpinBoundsAndCooling(uint256,uint256,uint256) (runs: 256, μ: 81636, ~: 81761)
+[PASS] testFuzz_CoolingMonotoneWithDivergence(uint256) (runs: 256, μ: 182936, ~: 183032)
+[PASS] testFuzz_CriticalRevertsNonDust(uint256,uint256) (runs: 256, μ: 125351, ~: 125461)
+[PASS] testFuzz_DepositExemptUnderCritical(uint256) (runs: 256, μ: 106924, ~: 106834)
+[PASS] testFuzz_DustBypassNeverReverts(uint256,uint256) (runs: 256, μ: 82934, ~: 83390)
+[PASS] testFuzz_SpinBoundsAndCooling(uint256,uint256,uint256) (runs: 256, μ: 81637, ~: 81741)
 [PASS] test_WindowRolloverResets() (gas: 174322)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 39.61ms (151.00ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 34.63ms (123.17ms CPU time)
 Ran 2 tests for test/Lo0pForkGuard.t.sol:Lo0pForkGuardTest
 [PASS] test_01_NoGuard_BorrowDrains() (gas: 845886)
   ETH borrowed (no guard): 62
@@ -39,8 +44,8 @@ Ran 2 tests for test/Lo0pForkGuard.t.sol:Lo0pForkGuardTest
   s2 raw WAD (outflow velocity): 10000000000000000000
   energy raw WAD: 127128750380012146112
   cooling raw WAD: 0
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 672.30ms (2.99ms CPU time)
-Ran 5 test suites in 673.07ms (793.10ms CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 787.07ms (3.09ms CPU time)
+Ran 6 test suites in 787.85ms (899.99ms CPU time): 20 tests passed, 0 failed, 0 skipped (20 total tests)
 ```
 
 ## Full sanitized output
@@ -51,12 +56,18 @@ No files changed, compilation skipped
 Ran 2 tests for test/SpinGlassERC4626Vault.t.sol:SpinGlassERC4626VaultTest
 [PASS] test_ERC4626_DepositWithdraw() (gas: 253157)
 [PASS] test_ERC4626_ShockBlocksWithdraw() (gas: 345469)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.99ms (720.79µs CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.16ms (692.78µs CPU time)
+
+Ran 3 tests for test/AdapterCallbackMocks.t.sol:AdapterCallbackMocksTest
+[PASS] test_EVKHookTargetCheck_NormalAndCritical() (gas: 136242)
+[PASS] test_V4HookCallback_CriticalRevertsNonDust() (gas: 86658)
+[PASS] test_V4HookCallback_NormalAndInflow() (gas: 103747)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 7.03ms (1.11ms CPU time)
 
 Ran 2 tests for test/ERC4626GuardFuzz.t.sol:ERC4626GuardFuzzTest
-[PASS] testFuzz_DepositWithdrawRoundTrip(uint256,uint256) (runs: 256, μ: 222294, ~: 228768)
+[PASS] testFuzz_DepositWithdrawRoundTrip(uint256,uint256) (runs: 256, μ: 222273, ~: 228756)
 [PASS] test_ShockBlocksWithdraw() (gas: 342539)
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 39.58ms (38.87ms CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 34.54ms (33.54ms CPU time)
 
 Ran 5 tests for test/SpinGlassGuard.t.sol:SpinGlassGuardTest
 [PASS] test_01_NormalDepositWithdraw() (gas: 269593)
@@ -74,16 +85,16 @@ Logs:
   block.number now: 302
   energy after window rollover: 0
 
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 39.61ms (6.31ms CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 34.56ms (6.09ms CPU time)
 
 Ran 6 tests for test/SpinGlassInvariant.t.sol:SpinGlassInvariantTest
-[PASS] testFuzz_CoolingMonotoneWithDivergence(uint256) (runs: 256, μ: 182858, ~: 183032)
-[PASS] testFuzz_CriticalRevertsNonDust(uint256,uint256) (runs: 256, μ: 125366, ~: 125469)
-[PASS] testFuzz_DepositExemptUnderCritical(uint256) (runs: 256, μ: 106950, ~: 107014)
-[PASS] testFuzz_DustBypassNeverReverts(uint256,uint256) (runs: 256, μ: 83062, ~: 83390)
-[PASS] testFuzz_SpinBoundsAndCooling(uint256,uint256,uint256) (runs: 256, μ: 81636, ~: 81761)
+[PASS] testFuzz_CoolingMonotoneWithDivergence(uint256) (runs: 256, μ: 182936, ~: 183032)
+[PASS] testFuzz_CriticalRevertsNonDust(uint256,uint256) (runs: 256, μ: 125351, ~: 125461)
+[PASS] testFuzz_DepositExemptUnderCritical(uint256) (runs: 256, μ: 106924, ~: 106834)
+[PASS] testFuzz_DustBypassNeverReverts(uint256,uint256) (runs: 256, μ: 82934, ~: 83390)
+[PASS] testFuzz_SpinBoundsAndCooling(uint256,uint256,uint256) (runs: 256, μ: 81637, ~: 81741)
 [PASS] test_WindowRolloverResets() (gas: 174322)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 39.61ms (151.00ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 34.63ms (123.17ms CPU time)
 
 Ran 2 tests for test/Lo0pForkGuard.t.sol:Lo0pForkGuardTest
 [PASS] test_01_NoGuard_BorrowDrains() (gas: 845886)
@@ -107,7 +118,7 @@ Logs:
   energy raw WAD: 127128750380012146112
   cooling raw WAD: 0
 
-Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 672.30ms (2.99ms CPU time)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 787.07ms (3.09ms CPU time)
 
-Ran 5 test suites in 673.07ms (793.10ms CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)
+Ran 6 test suites in 787.85ms (899.99ms CPU time): 20 tests passed, 0 failed, 0 skipped (20 total tests)
 ```
