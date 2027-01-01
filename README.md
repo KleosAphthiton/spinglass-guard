@@ -99,3 +99,13 @@ forge test --match-contract Lo0pForkGuardTest -vv
 - `script/DeploySpinGlass.s.sol` — Foundry deployment script
 - `INTEGRATION.md` — integration and calibration guide
 - `LITEPAPER.md` — V1 technical litepaper
+
+## v0.2.0 Hardening / Formal-Ready Package
+
+- `FORMAL_SPEC.md` — Lean-ready state machine, spin/energy/cooling bounds and transition lemmas
+- `src/adapters/SpinGlassActionGuard.sol` — concrete adapter surface (`beforeOutflow` / `afterInflow`)
+- `test/SpinGlassInvariant.t.sol` + `test/ERC4626GuardFuzz.t.sol` — fuzz/invariant suites
+- `script/forkguard_report.sh` — sanitized benchmark report generator (`benchmarks/guard_report.md`)
+- `script/monitor_guard.py` — off-chain stress monitor (`cast call` based)
+- `docs/UNISWAP_V4_INTEGRATION.md`, `docs/EULER_EVK_INTEGRATION.md`
+- `SERVICES.md` — scoped fixed-fee USDC micro-gigs
