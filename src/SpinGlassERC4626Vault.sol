@@ -14,6 +14,7 @@ abstract contract SpinGlassERC4626Vault is SpinGlassGuard {
     error ERC4626_InsufficientBalance();
     error ERC4626_InsufficientAllowance();
     error ERC4626_TransferFailed();
+    error ERC4626_ZeroShares();
 
     event Deposit(address indexed caller, address indexed owner, uint256 assets, uint256 shares);
     event Withdraw(
@@ -121,6 +122,7 @@ abstract contract SpinGlassERC4626Vault is SpinGlassGuard {
     }
 
     function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal virtual {
+        if (shares == 0) revert ERC4626_ZeroShares();
         // Checks-Effects-Interactions: update state before external token call.
         totalSupply += shares;
         balanceOf[receiver] += shares;
