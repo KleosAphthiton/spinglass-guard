@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>SpinGlassGuard — Coupled-State Runtime Defense for DeFi</title>
+  <meta name="description" content="SpinGlassGuard is an MIT-licensed runtime guard for DeFi vaults, hooks and lending pools. Graduated outflow throttling and atomic same-transaction reverts instead of binary pause(). Fork-tested against lo0p (62 ETH blocked) and Moonwell cbETH (242.68 cbETH blocked).">
+  <link rel="canonical" href="https://kleosaphthiton.github.io/spinglass-guard/">
+  <meta property="og:title" content="SpinGlassGuard — runtime defense for DeFi">
+  <meta property="og:description" content="MIT runtime guard: graduated cooling + atomic revert for single-block oracle/outflow drains. 43 tests. Fork-tested vs lo0p and Moonwell.">
+  <meta property="og:url" content="https://kleosaphthiton.github.io/spinglass-guard/">
+  <meta property="og:type" content="website">
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0B0F1A;color:#F8FAFC;max-width:820px;margin:0 auto;padding:48px 24px;line-height:1.55}
+    h1{font-size:2.2rem;margin:0 0 8px} h2{margin-top:36px;color:#94A3B8;font-size:1.05rem;text-transform:uppercase;letter-spacing:.08em}
+    a{color:#6F83E8} code{background:#111827;padding:2px 6px;border-radius:4px;color:#CBD5E1}
+    .sub{color:#94A3B8;font-size:1.05rem} .card{background:#111827;border:1px solid #2A3447;border-radius:12px;padding:18px 20px;margin:16px 0}
+    ul{padding-left:20px} li{margin:6px 0}
+  </style>
+</head>
+<body>
+  <h1>SpinGlassGuard</h1>
+  <p class="sub">Coupled-state runtime defense for DeFi vaults, hooks and lending pools.</p>
+
+  <div class="card">
+    <p><strong>MIT-licensed runtime guard.</strong> Replaces binary <code>pause()</code> with graduated outflow throttling and atomic same-transaction reverts when oracle divergence + net outflow velocity cross critical stress.</p>
+    <p><strong>Fork-tested against real exploits:</strong> lo0p LendingHookV2 (62 ETH borrow blocked) and Moonwell cbETH liquidation on Base (242.68 cbETH outflow blocked). 43 tests across 10 suites.</p>
+  </div>
+
+  <h2>Proof & code</h2>
+  <ul>
+    <li><a href="https://github.com/KleosAphthiton/spinglass-guard">GitHub repository</a></li>
+    <li><a href="https://github.com/KleosAphthiton/spinglass-guard/releases/tag/v0.3.0">Release v0.3.0</a></li>
+    <li><a href="https://github.com/KleosAphthiton/spinglass-guard/blob/v0.3.0/LITEPAPER.md">Litepaper</a></li>
+    <li><a href="https://github.com/KleosAphthiton/spinglass-guard/blob/v0.3.0/THREAT_MODEL.md">Threat model &amp; scope</a></li>
+    <li><a href="https://github.com/KleosAphthiton/spinglass-guard/blob/v0.3.0/FORMAL_SPEC.md">Lean-ready formal spec</a></li>
+    <li><a href="https://github.com/KleosAphthiton/spinglass-guard/blob/v0.3.0/SERVICES.md">Scoped integration / calibration services</a></li>
+  </ul>
+
+  <h2>Contact</h2>
+  <ul>
+    <li>Email: <a href="mailto:0xkleos@proton.me">0xkleos@proton.me</a></li>
+    <li>X: <a href="https://x.com/kleosaphthiton_">@kleosaphthiton_</a></li>
+    <li>Giveth: <a href="https://giveth.io/project/spinglassguard">giveth.io/project/spinglassguard</a></li>
+  </ul>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareSourceCode",
+    "name":"SpinGlassGuard",
+    "description":"MIT runtime guard for DeFi vaults, hooks and lending pools using coupled-state stress and graduated cooling.",
+    "codeRepository":"https://github.com/KleosAphthiton/spinglass-guard",
+    "license":"https://opensource.org/licenses/MIT",
+    "programmingLanguage":"Solidity",
+    "author":{"@type":"Person","name":"Kleos Aphthiton","url":"https://x.com/kleosaphthiton_"}
+  }
+  </script>
+</body>
+</html>

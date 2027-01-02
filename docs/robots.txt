@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kleosaphthiton.github.io/spinglass-guard/sitemap.xml
